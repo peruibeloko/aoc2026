@@ -1,8 +1,11 @@
 import { Days, Parts, run } from "./src/index.ts";
+import { readTextFile } from "./src/utils/Text.ts";
 
 const [day, part, inputName] = Deno.args as [Days, Parts, string];
 
-const getInput = (name: string) => Deno.readTextFileSync(`./src/Day${day}/${name}.txt`);
+const getInput = (name: string) => {
+  return readTextFile(`./src/Day${day}/${name}.txt`);
+};
 
 switch (Deno.args.length) {
   case 2:
@@ -14,6 +17,6 @@ switch (Deno.args.length) {
     break;
 
   default:
-    console.error("Usage: aoc <day> <part> [<input file>]");
+    console.error("args: <day> <part> [<input file>]");
     Deno.exit(1);
 }
