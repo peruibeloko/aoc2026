@@ -3,7 +3,7 @@ export const readTextFile = (path: string) => {
 };
 
 export const lines = (text: string) => {
-  return text.split("\n").map((s) => s.replace("\r", ""));
+  return text.replace(/\r\n/g, "\n").trim().split("\n");
 };
 
 export const chunk = (text: string, size: number) => {

@@ -49,7 +49,7 @@ export const parseButtons = (input: string) => {
 export const applyButton = (state: string, button: Button) => {
   switch (button.type) {
     case "append":
-      return state + button.value;
+      return state === "0" ? button.value : state + button.value;
     case "mult":
       return String(Number(state) * button.value);
     case "div":

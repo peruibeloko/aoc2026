@@ -3,24 +3,39 @@ import { applyButton, Button, parseButtons } from "./Part1.ts";
 export const solution = (input: string) => {
   const buttons: Button[] = parseButtons(input);
 
-  const results = new Set<number>();
-  const stack = [];
+  const stack: number[] = []; // ? button indices
+  const incrementTop = () => (stack[stack.length - 1] += 1);
 
-  do {
-    // start at first operation
-    // push operation
-    // execute stack (cache previous result)
-    // if result exists, pop stack, next op
-    // if over 4 digits, pop stack, next op
-    // else keep stack, push same op
+  const results = new Set<string>();
 
-    // ? something like this, the idea is that we keep repeating
-    // ? an operation while it generates new valid results
-    // ? the moment it stops working, we start backtracking
-    // ? until we push an op that creates a new value
+  stack.push(0);
+  const resultHistory: string[] = ["0"];
 
-    // ? do this until we run out of ops (how?)
-  } while (stack.length > 0);
+  while (stack.length > 0) {
+    const button = stack.at(-1)!;
 
-  return results.values().reduce((acc, v) => acc + v);
+    if (button >= buttons.length) {
+      stack.pop();
+      resultHistory.pop();
+      if (stack.length > 0) incrementTop();
+      continue;
+    }
+
+    const result = applyButton(resultHistory.at(-1)!, buttons[button]);
+    const isValid = result.length <= 4 && !results.has(result);
+
+    if (!isValid) {
+      incrementTop();
+      continue;
+    }
+
+    results.add(result);
+    resultHistory.push(result);
+    stack.push(0);
+  }
+
+  return results
+    .values()
+    .map(Number)
+    .reduce((acc, v) => acc + v);
 };
